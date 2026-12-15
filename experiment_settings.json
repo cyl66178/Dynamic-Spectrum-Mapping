@@ -1,0 +1,423 @@
+{
+  "version": "semantic_mapping_e2e_v1",
+  "paths": {
+    "data": "experiment_output/data/scene_640m_h50_fixed_road_v1",
+    "run": "experiment_output/event_fixed_road_rss30_raw_v1",
+    "observations": "experiment_output/event_fixed_road_rss30_raw_v1/observations"
+  },
+  "data": {
+    "source-counts": [
+      1
+    ],
+    "nx": 128,
+    "ny": 128,
+    "grid-spacing-m": 5.0,
+    "receiver-height-m": 50.0,
+    "truth-interval-s": 1.0,
+    "frames": 121,
+    "sequences": 30,
+    "buildings": 36,
+    "rss-floor-dbm": -120.0,
+    "tx-power-dbm": 14.0,
+    "frequency-hz": 6700000000.0,
+    "source-speeds-mps": [
+      2.0,
+      4.0,
+      6.0
+    ],
+    "num-samples": 10000,
+    "max-depth": 3,
+    "device": "auto",
+    "auto-batch": true,
+    "receiver-batch-size": 2048,
+    "gpu-memory-fraction": 0.8,
+    "seed": 20261105,
+    "mode": "single_source_library",
+    "source-motion": "fixed_cardinal_road_v1",
+    "road-network-file": "configs/source_road_36buildings.json",
+    "road-network-sha256": "ed52df8a11e7425e2e847c0fb1f7d6fe546061ef8530546f14d4ef45d739ed9a",
+    "speed-switch-frames": 20,
+    "truth-storage": "road_position_atlas_v1",
+    "preview-count": 6
+  },
+  "observations": {
+    "decision-interval-s": 5.0,
+    "segment-samples": 30,
+    "history": 6,
+    "uavs": 8,
+    "path-variants": 32,
+    "min-separation-m": 20.0,
+    "raw-rss-bits": 12,
+    "db-max": -40.0,
+    "seed": 42,
+    "windows-per-epoch": 0,
+    "evaluation-windows": 0,
+    "evaluation-combinations-per-count": 3,
+    "memory-history": 6,
+    "short-history-fraction": 0.2,
+    "split-ratio": [
+      28,
+      1,
+      1
+    ],
+    "measurement-noise-db": 0.2
+  },
+  "model": {
+    "hidden": 192,
+    "attention-heads": 8,
+    "transformer-layers": 3,
+    "gru-layers": 2,
+    "dropout": 0.1,
+    "semantic-dim": 20,
+    "sample-feature-dim": 24,
+    "architecture": "rss_transformer_convgru_v6",
+    "query-side": 16,
+    "forecast-seconds": [
+      0,
+      5
+    ],
+    "receiver-input": "raw"
+  },
+  "training": {
+    "epochs": 80,
+    "batch-size": 128,
+    "auto-batch-size": true,
+    "auto-batch-max": 512,
+    "auto-batch-memory-fraction": 0.7,
+    "lr": 0.0002,
+    "weight-decay": 0.0001,
+    "source-weight": 1.0,
+    "existence-weight": 0.1,
+    "risk-weight": 0.1,
+    "risk-warmup-epochs": 5,
+    "minimum-risk-epochs": 5,
+    "snr-min": 0.0,
+    "snr-max": 10.0,
+    "validation-snr-db": 5.0,
+    "early-stop-patience": 25,
+    "lr-patience": 8,
+    "resume": true,
+    "save-every-batches": 100,
+    "save-every-seconds": 60,
+    "checkpoint-validation-batches": 4,
+    "log-every": 20,
+    "threads": 4,
+    "workers": 0,
+    "device": "auto",
+    "seed": 42,
+    "limit-batches": 0,
+    "evaluation-batch-size": 4,
+    "activation-checkpointing": true,
+    "gru-chunk-size": 512,
+    "initial-checkpoint": "",
+    "clean-warmup-epochs": 2,
+    "channel-ramp-epochs": 3,
+    "single-source-epochs": 2,
+    "source-warmup-epochs": 2,
+    "source-ramp-epochs": 3,
+    "rss-reconstruction-weight": 0.1
+  },
+  "online": {
+    "policy": "fixed",
+    "gate-enabled": false,
+    "gate-threshold": 0.1,
+    "max-silent-decisions": 4,
+    "risk-mix-alpha": 0.7,
+    "source-region-radius-m": 50.0,
+    "communication-weight": 0.01,
+    "max-steps": 0,
+    "render-every": 4,
+    "seeds": [
+      42,
+      43
+    ],
+    "use-optimized-parameters": false,
+    "save-animation": true,
+    "coverage-discount": 1.0,
+    "assignment-max-nodes": 2048,
+    "map-risk-scale-db": 10.0,
+    "source-risk-scale-m": 50.0,
+    "source-existence-threshold": 0.5,
+    "compare-short-history": true,
+    "comparison-history": 1,
+    "planner-hover": true
+  },
+  "planner-search": {
+    "output-directory": "planner_joint4",
+    "trials": 20,
+    "initial-trials": 6,
+    "train-episodes": 3,
+    "validation-episodes": 3,
+    "steps": 23,
+    "finalists": 3,
+    "seeds": [
+      42
+    ]
+  },
+  "adaptation": {
+    "epochs": 8,
+    "lr": 5e-05,
+    "episodes-per-count": 2,
+    "rollout-steps": 20,
+    "replay-fraction": 0.5,
+    "windows-per-epoch": 768
+  },
+  "workflow": {
+    "semantic-run": "experiment_output/event_fixed_road_rss30_codec_v1",
+    "codec": {
+      "warmup-epochs": 5,
+      "warmup-clean-epochs": 2,
+      "warmup-lr": 0.001,
+      "warmup-windows": 1024,
+      "warmup-validation-windows": 128,
+      "warmup-batch-size": 32,
+      "task-training": {
+        "epochs": 30,
+        "lr": 0.0002,
+        "clean-warmup-epochs": 0,
+        "channel-ramp-epochs": 3,
+        "single-source-epochs": 0,
+        "source-warmup-epochs": 0,
+        "source-ramp-epochs": 0,
+        "risk-warmup-epochs": 0,
+        "minimum-risk-epochs": 3,
+        "early-stop-patience": 8,
+        "lr-patience": 3
+      }
+    },
+    "simulations": {
+      "output-name": "paper_simulations",
+      "workflow": {
+        "train-missing-baselines": false,
+        "stages": [
+          "convergence",
+          "baselines",
+          "search",
+          "evaluate",
+          "closed_loop",
+          "tradeoff",
+          "ablation"
+        ]
+      },
+      "evaluation": {
+        "split": "test",
+        "seeds": [
+          101,
+          202,
+          303,
+          404,
+          505
+        ],
+        "windows-per-sequence": 64,
+        "batch-size": 2,
+        "max-sequences": 0,
+        "snapshot-times-s": [
+          25,
+          45,
+          65,
+          85,
+          105
+        ],
+        "map-methods": [
+          "semantic",
+          "static_continuous",
+          "static_spatial",
+          "kriging"
+        ],
+        "snr-db": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10
+        ],
+        "channels": [
+          "rayleigh",
+          "awgn"
+        ],
+        "bootstrap-repeats": 1000,
+        "long-sequence-times-s": [
+          25,
+          33,
+          41,
+          49,
+          57,
+          65,
+          73,
+          81,
+          89,
+          97,
+          105,
+          113
+        ],
+        "single-step-value-enabled": true,
+        "single-step-value-every": 4
+      },
+      "baseline-training": {
+        "methods": [],
+        "epochs": 120,
+        "calibration-windows": 512,
+        "reconstruction-epochs": 50,
+        "reconstruction-batch-size": 1024
+      },
+      "kriging": {
+        "length-scales-m": [
+          25,
+          50,
+          100,
+          200
+        ],
+        "nuggets": [
+          0.01,
+          0.05,
+          0.2
+        ],
+        "validation-windows": 16,
+        "query-chunk": 1024
+      },
+      "online": {
+        "max-steps": 0,
+        "seeds": [
+          101,
+          202,
+          303,
+          404,
+          505
+        ],
+        "policies": [
+          "fixed",
+          "random",
+          "map_risk",
+          "role_risk",
+          "joint_risk"
+        ],
+        "thresholds": [
+          0.0,
+          0.05,
+          0.1,
+          0.2,
+          0.4,
+          0.8
+        ],
+        "upload-fractions": [
+          0.25,
+          0.5,
+          0.75,
+          1.0
+        ],
+        "tradeoff-methods": [
+          "semantic",
+          "raw"
+        ],
+        "fleets": [
+          2,
+          4,
+          8,
+          12
+        ],
+        "loss-rates": [
+          0.0,
+          0.05,
+          0.1,
+          0.2
+        ],
+        "measurement-noise-db": [
+          0,
+          1,
+          2,
+          4
+        ],
+        "localization-noise-m": [
+          0,
+          1,
+          2,
+          5
+        ],
+        "outage-interval-s": [
+          50,
+          65
+        ],
+        "downlink-loss-rates": [
+          0.0,
+          0.05,
+          0.1
+        ],
+        "milp-time-limit-s": 2.0,
+        "closed-loop-methods": [
+          "semantic",
+          "kriging"
+        ],
+        "visualization-policies": [
+          "fixed",
+          "map_risk"
+        ]
+      },
+      "search": {
+        "algorithms": [
+          "bo"
+        ],
+        "trials": 20,
+        "initial-trials": 6,
+        "training-sequences": 3,
+        "validation-sequences": 3,
+        "seeds": [
+          701,
+          702
+        ],
+        "steps": 23,
+        "finalists": 3,
+        "objective": "six_time",
+        "communication-normalization": "upload_fraction"
+      },
+      "extra-datasets": [],
+      "style": {
+        "font-family": "DejaVu Serif",
+        "font-size": 10,
+        "dpi": 300,
+        "map-min-dbm": -120,
+        "map-max-dbm": -40,
+        "error-max-db": 20
+      },
+      "paper": {
+        "enabled": true,
+        "static": {
+          "enabled": true,
+          "methods": [
+            "static_continuous",
+            "static_spatial"
+          ],
+          "epochs": 40,
+          "patience": 8,
+          "batch-size": 8,
+          "train-windows": 0,
+          "validation-windows": 0,
+          "width": 32,
+          "lr": 0.0003,
+          "channel-training": true,
+          "channel-scale": 1.0
+        },
+        "ppo": {
+          "enabled": true,
+          "updates": 12,
+          "episodes-per-update": 2,
+          "steps": 12,
+          "width": 96,
+          "lr": 0.0003,
+          "gamma": 0.97,
+          "gae-lambda": 0.95,
+          "clip": 0.2,
+          "entropy-weight": 0.01,
+          "epochs-per-update": 3,
+          "batch-size": 32,
+          "validation-every": 3,
+          "validation-episodes": 2,
+          "validation-seeds": [
+            901,
+            902
+          ]
+        }
+      }
+    }
+  }
+}

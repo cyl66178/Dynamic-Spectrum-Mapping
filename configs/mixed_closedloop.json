@@ -1,0 +1,366 @@
+{
+  "version": "mixed_closedloop_v2",
+  "experiment": {
+    "root": "experiment_output/event_mix123_rss30_closedloop_v2",
+    "library": "experiment_output/data/scene_640m_h50_fixed_road_v1",
+    "raw-checkpoint": "experiment_output/event_mix123_rss30_closedloop_v1/raw_finetune/joint/model.pt",
+    "rounds": 2,
+    "validation-seeds": [
+      801,
+      802
+    ]
+  },
+  "observations": {
+    "path-variants": 128,
+    "windows-per-epoch": 12000,
+    "source-count-weights": {
+      "1": 0.2,
+      "2": 0.4,
+      "3": 0.4
+    },
+    "evaluation-windows": 1200,
+    "evaluation-combinations-per-count": 3,
+    "short-history-fraction": 0.2,
+    "split-ratio": [
+      8,
+      1,
+      1
+    ],
+    "stratified-windows": true,
+    "measurement-noise-db": 0.2
+  },
+  "training": {
+    "epochs": 25,
+    "batch-size": 128,
+    "auto-batch-size": true,
+    "auto-batch-max": 512,
+    "auto-batch-memory-fraction": 0.7,
+    "lr": 5e-05,
+    "weight-decay": 0.0001,
+    "source-weight": 1.0,
+    "existence-weight": 0.1,
+    "risk-weight": 0.1,
+    "risk-warmup-epochs": 0,
+    "minimum-risk-epochs": 3,
+    "snr-min": -5.0,
+    "snr-max": 25.0,
+    "validation-snr-db": 5.0,
+    "early-stop-patience": 8,
+    "lr-patience": 3,
+    "resume": true,
+    "save-every-batches": 100,
+    "save-every-seconds": 60,
+    "checkpoint-validation-batches": 4,
+    "log-every": 20,
+    "threads": 4,
+    "workers": 0,
+    "device": "auto",
+    "seed": 42,
+    "limit-batches": 0,
+    "evaluation-batch-size": 4,
+    "activation-checkpointing": true,
+    "gru-chunk-size": 512,
+    "clean-warmup-epochs": 2,
+    "channel-ramp-epochs": 3,
+    "single-source-epochs": 0,
+    "source-warmup-epochs": 0,
+    "source-ramp-epochs": 1,
+    "rss-reconstruction-weight": 0.1
+  },
+  "codec": {
+    "interface": "task_features_jscc_v1",
+    "jscc": {
+      "joint-training": true,
+      "initialization": "raw",
+      "width": 96,
+      "heads": 4,
+      "encoder-layers": 1,
+      "decoder-layers": 2,
+      "feature-alignment-weight": 0.0
+    },
+    "task-training": {
+      "epochs": 25,
+      "lr": 0.0001,
+      "clean-warmup-epochs": 2,
+      "channel-ramp-epochs": 3,
+      "single-source-epochs": 0,
+      "source-warmup-epochs": 0,
+      "source-ramp-epochs": 0,
+      "risk-warmup-epochs": 0,
+      "minimum-risk-epochs": 3,
+      "early-stop-patience": 8,
+      "lr-patience": 3
+    }
+  },
+  "adaptation": {
+    "epochs": 10,
+    "lr": 5e-05,
+    "episodes-per-count": 3,
+    "rollout-steps": 23,
+    "replay-fraction": 0.5,
+    "windows-per-epoch": 3000,
+    "minimum-risk-epochs": 1,
+    "early-stop-patience": 4,
+    "lr-patience": 2
+  },
+  "planner-search": {
+    "output-directory": "planner",
+    "trials": 16,
+    "initial-trials": 6,
+    "train-episodes": 2,
+    "validation-episodes": 2,
+    "steps": 23,
+    "finalists": 3,
+    "seeds": [
+      42
+    ]
+  },
+  "online": {
+    "gate-threshold": 0.1,
+    "max-silent-decisions": 4,
+    "risk-mix-alpha": 0.5,
+    "source-region-radius-m": 50.0,
+    "communication-weight": 0.01,
+    "max-steps": 0,
+    "evaluation-episodes-per-count": 3,
+    "render-every": 4,
+    "seeds": [
+      42,
+      43
+    ],
+    "save-animation": true,
+    "minimum-explorers": 1,
+    "coverage-discount": 1.0,
+    "assignment-max-nodes": 2048,
+    "map-risk-scale-db": 10.0,
+    "source-risk-scale-m": 50.0,
+    "source-existence-threshold": 0.5,
+    "compare-short-history": true,
+    "comparison-history": 1,
+    "planner-hover": true
+  },
+  "simulations": {
+    "output-name": "paper_event_simulations",
+    "evaluation": {
+      "seeds": [
+        101,
+        202,
+        303,
+        404,
+        505
+      ],
+      "windows-per-sequence": 64,
+      "max-sequences": 3,
+      "snapshot-times-s": [
+        5,
+        20,
+        35,
+        50,
+        65,
+        80,
+        95,
+        110
+      ],
+      "snr-db": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10
+      ],
+      "bootstrap-repeats": 1000,
+      "long-sequence-times-s": [
+        5,
+        20,
+        35,
+        50,
+        65,
+        80,
+        95,
+        110
+      ],
+      "channel-control": true
+    },
+    "kriging": {
+      "length-scales-m": [
+        25,
+        50,
+        100,
+        200
+      ],
+      "nuggets": [
+        0.01,
+        0.05,
+        0.2
+      ],
+      "validation-windows": 16,
+      "query-chunk": 1024
+    },
+    "online": {
+      "max-steps": 0,
+      "seeds": [
+        101,
+        202,
+        303,
+        404,
+        505
+      ],
+      "thresholds": [
+        0.0,
+        0.05,
+        0.1,
+        0.2,
+        0.4,
+        0.8
+      ],
+      "upload-fractions": [
+        0.25,
+        0.5,
+        0.75,
+        1.0
+      ],
+      "milp-time-limit-s": 2.0
+    },
+    "style": {
+      "font-family": "DejaVu Serif",
+      "font-size": 10,
+      "dpi": 300,
+      "map-min-dbm": -120,
+      "map-max-dbm": -40,
+      "error-max-db": 20
+    },
+    "paper": {
+      "static": {
+        "epochs": 40,
+        "patience": 8,
+        "batch-size": 8,
+        "train-windows": 0,
+        "validation-windows": 0,
+        "width": 32,
+        "lr": 0.0003,
+        "channel-training": true,
+        "channel-scale": "auto"
+      },
+      "ppo": {
+        "updates": 60,
+        "episodes-per-update": 2,
+        "steps": 23,
+        "width": 96,
+        "lr": 0.0003,
+        "gamma": 0.97,
+        "gae-lambda": 0.95,
+        "clip": 0.2,
+        "entropy-weight": 0.01,
+        "epochs-per-update": 3,
+        "batch-size": 32,
+        "validation-every": 3,
+        "validation-episodes": 2,
+        "validation-seeds": [
+          901,
+          902
+        ],
+        "patience": 6
+      },
+      "planner": {
+        "trials": 8,
+        "finalists": 2,
+        "train-sequences": 2,
+        "validation-sequences": 2,
+        "steps": 23,
+        "seeds": [
+          701
+        ],
+        "paired-states-per-sequence": 4
+      }
+    },
+    "events": {
+      "enabled": true,
+      "duration-s": 120,
+      "sequences-per-split": {
+        "train": 12,
+        "validation": 3,
+        "test": 3
+      },
+      "new-source-min-distance-m": 50,
+      "phases": [
+        {
+          "time-s": 0,
+          "sources": [
+            0
+          ]
+        },
+        {
+          "time-s": 25,
+          "sources": [
+            0,
+            1
+          ]
+        },
+        {
+          "time-s": 50,
+          "sources": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "time-s": 75,
+          "sources": [
+            0,
+            1
+          ]
+        },
+        {
+          "time-s": 95,
+          "sources": [
+            0,
+            1,
+            3
+          ]
+        }
+      ]
+    },
+    "evaluation-tag": "one_two_source_events",
+    "baseline-source-tag": "main",
+    "evaluation-events": {
+      "enabled": true,
+      "duration-s": 120,
+      "sequences-per-split": {
+        "train": 12,
+        "validation": 3,
+        "test": 3
+      },
+      "new-source-min-distance-m": 50,
+      "phases": [
+        {
+          "time-s": 0,
+          "sources": [
+            0
+          ]
+        },
+        {
+          "time-s": 30,
+          "sources": [
+            0,
+            1
+          ]
+        },
+        {
+          "time-s": 60,
+          "sources": [
+            0
+          ]
+        },
+        {
+          "time-s": 90,
+          "sources": [
+            0,
+            2
+          ]
+        }
+      ]
+    }
+  }
+}
